@@ -12,16 +12,6 @@ This service loads a pre-fit `model.pkl` pipeline to provide structured customer
 2. ## (Run service locally via Uvicorn:)
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 
-                **OR**
-
-  ## (Docker Container Deployment)
-     ## Build image
-     docker build -t churn-service .
-  
-     ## Run container:
-     docker run -p 8000:8000 churn-service
-     
-
 **## API Interaction Examples**
 ## 1 : POST /predict
 curl -X 'POST' 'http://localhost:8000/predict' \
@@ -111,3 +101,7 @@ curl -X 'GET' \
       "risk_explanation": "The churn risk is distributed across baseline usage metrics without a single dominant driver."
     }
   ]
+
+
+## (3. Running the Verification Suite)
+pytest tests/test_api.py
